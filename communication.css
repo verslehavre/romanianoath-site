@@ -12,9 +12,14 @@
 
 .communication .dictionary-row { align-items: start; }
 .communication-original strong { display: block; }
+.communication-original > strong[lang="ro"] { font-weight: 500; }
 .communication .dictionary-row :is(strong, p) { overflow-wrap: anywhere; }
 .communication .dictionary-row > button { justify-self: end; }
 .communication .dictionary-audio-error { grid-column: 1 / -1; max-width: none; }
+
+@media (width > 640px) {
+  #communication-phrases .dictionary-translations { line-height: inherit; }
+}
 
 @media (max-width: 640px) {
   .communication .dictionary-row { grid-template-columns: minmax(0, 1fr) auto; }

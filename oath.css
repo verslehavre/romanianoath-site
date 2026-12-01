@@ -1,0 +1,91 @@
+.oath .oath-section { margin-top: 32px; }
+.oath .oath-section h2 { font-size: 1.125rem; }
+.oath .oath-panel { background: #fff; }
+.oath .oath-panel > :is(h2, .oath-panel-heading) {
+  display: flex;
+  align-items: center;
+  min-height: calc(1.125rem * 1.35 + 20px);
+  background: #eaf0fb;
+  padding: 10px 20px;
+}
+@media (max-width: 600px) {
+  .oath .oath-panel > :is(h2, .oath-panel-heading) { min-height: calc(2 * 1.125rem * 1.35 + 20px); }
+}
+@media (max-width: 360px) {
+  .oath .oath-panel > :is(h2, .oath-panel-heading) { min-height: calc(3 * 1.125rem * 1.35 + 20px); }
+}
+.oath .oath-panel-body { padding: 20px; }
+.oath .oath-panel-body > p { margin: 0; }
+.oath .oath-panel-body > .oath-note { margin-top: .35rem; }
+.oath .oath-text { font-weight: 400; }
+.oath .oath-note { color: var(--questions-muted); font-size: .875rem; }
+
+.oath .oath-steps { display: grid; gap: 30px; margin-top: 10px; }
+/* Preserve the trainer group heading alongside the question audio stylesheet. */
+.oath .conversation-section > h3 {
+  margin: 0 0 10px;
+  color: #344b7e;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.oath .greetings-block table:not(.greetings-dialogue-table) .greeting-expression { width: 100%; }
+
+.oath .oath-row-audio {
+  position: relative;
+  margin: 0;
+  color: #344b7e;
+}
+.oath .oath-row-audio > .audio {
+  font-size: 0;
+  padding: 8px;
+  color: inherit;
+  border-color: #e2e7f0;
+  background: #f9faff;
+}
+.oath .oath-row-audio > .audio:hover { background: #edf2fc; border-color: #9eafd2; }
+.oath .oath-row-audio > svg { position: absolute; inset: 10px; pointer-events: none; }
+.oath .oath-full-audio { position: relative; width: fit-content; color: #344b7e; }
+.oath .oath-full-audio > :is(a, button) { min-height: 40px; padding-inline-start: 36px; }
+.oath .oath-full-audio > svg {
+  position: absolute;
+  inset-inline-start: 10px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.oath .question-audio-controls .dictionary-audio-pause,
+.oath .question-audio-controls:has(button[aria-pressed="true"]) .dictionary-audio-play { display: none; }
+.oath .question-audio-controls:has(button[aria-pressed="true"]) .dictionary-audio-pause { display: inline; }
+
+@media (width > 600px) {
+  .oath .greetings-block td { vertical-align: baseline; }
+}
+
+.oath .oath-panel-heading { justify-content: space-between; gap: 8px; }
+.oath .oath-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  max-width: 50%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--questions-link);
+  font-weight: 400;
+}
+.oath .oath-copy:hover:enabled { background: transparent; text-decoration: underline; }
+.oath .oath-copy svg { flex-shrink: 0; width: 16px; height: 16px; }
+.oath .oath-source { color: #65718a; }
+.oath .oath-repeat .oath-row-audio { align-self: start; }
+
+@media (width > 600px) {
+  .oath .oath-repeat td { padding-inline: 0; }
+  .oath .oath-repeat table:not(.greetings-dialogue-table) .greeting-expression {
+    width: 55%;
+    padding-inline: 8px;
+  }
+}
