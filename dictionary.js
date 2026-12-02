@@ -50,8 +50,7 @@ let attempt = 0;
 
 function setLabel(link, action) {
   link.toggleAttribute('data-playing', action === 'Пауза');
-  link.title = action + ': ' + link.dataset.term;
-  link.setAttribute('aria-label', link.title);
+  link.setAttribute('aria-label', `${action}: ${link.dataset.term}`);
 }
 
 function resetPlayer() {

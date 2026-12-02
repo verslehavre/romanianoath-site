@@ -257,7 +257,6 @@ function updateGreetingsSequenceButton() {
   const button = byId('greetings-play-all');
   const label = !greetingsSequence ? 'Прослушать всё' : greetingsSequence.paused ? 'Продолжить' : 'Пауза';
   button.setAttribute('aria-label', label);
-  button.title = label;
   button.querySelector('svg').innerHTML = greetingsSequence && !greetingsSequence.paused
     ? '<path d="M8 5v14M16 5v14"/>' : '<path d="m8 5 11 7-11 7Z"/>';
 }
@@ -1548,14 +1547,10 @@ function updateAudioButton(button, playing) {
   const label = `${playing ? 'Остановить' : 'Воспроизвести'} ${context}`;
   button.setAttribute('aria-label', label);
   button.setAttribute('aria-pressed', String(playing));
-  if (button.classList.contains('greeting-audio')) button.removeAttribute('title');
-  else button.title = label;
   if (button.dataset.speak === 'question' && (mode === 'listening' || mode === 'speaking')) {
     if (playing) button.dataset.listened = 'true';
     byId('question-play-label').textContent = playing ? 'Остановить' : button.dataset.listened === 'true' ? 'Прослушать ещё раз' : 'Прослушать вопрос';
   }
-  const tooltip = button.querySelector('[role="tooltip"]');
-  if (tooltip) tooltip.textContent = label;
   const svg = button.querySelector('svg');
   svg.dataset.icon = playing ? 'volume-x' : 'volume-2';
   const speaker = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -1604,7 +1599,6 @@ function updateRevealButton(button, expanded) {
   if (button.classList.contains('translation-toggle')) {
     button.setAttribute('aria-label', label);
     button.title = label;
-    button.querySelector('[role="tooltip"]').textContent = label;
   } else if (target !== 'vocabulary') {
     button.textContent = label;
   }
@@ -1657,15 +1651,7 @@ function renderCard(moveFocus = false) {
     speaker.dataset.audioPart = `vocab_${String(wordIndex + 1).padStart(2, '0')}`;
     const label = `Прослушать на румынском: ${word.ro}`;
     speaker.setAttribute('aria-label', label);
-    speaker.title = label;
     speaker.append(document.querySelector('[data-speak="question"] svg').cloneNode(true));
-    const tooltip = document.createElement('span');
-    tooltip.className = 'audio-tooltip';
-    tooltip.id = `vocabulary-audio-tip-${vocabulary.children.length}`;
-    tooltip.setAttribute('role', 'tooltip');
-    tooltip.textContent = label;
-    speaker.setAttribute('aria-describedby', tooltip.id);
-    speaker.append(tooltip);
     ro.append(term, speaker);
     const ru = document.createElement('dd');
     ru.lang = 'ru';

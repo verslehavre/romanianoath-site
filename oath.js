@@ -9,7 +9,8 @@ if (navigator.clipboard?.writeText) {
     copyButton.hidden = false;
     copyButton.addEventListener('click', async () => {
       clearTimeout(resetLabel);
-      const lines = copyText.innerText.split('\n').map(line => line.trim());
+      const lines = Array.from(copyText.childNodes, node => node.nodeName === 'BR' ? '\n' : node.textContent)
+        .join('').split('\n').map(line => line.trim());
       try {
         await navigator.clipboard.writeText(lines.join('\n'));
         label.textContent = 'Скопировано';

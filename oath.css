@@ -9,6 +9,8 @@
   padding: 10px 20px;
 }
 @media (max-width: 600px) {
+  .oath .oath-text br,
+  .oath .oath-repeat .greeting-expression > span br { display: none; }
   .oath .oath-panel > :is(h2, .oath-panel-heading) { min-height: calc(2 * 1.125rem * 1.35 + 20px); }
 }
 @media (max-width: 360px) {
